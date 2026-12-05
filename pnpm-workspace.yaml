@@ -1,3 +1,4 @@
 packages:
   - "launcher"
   - "api"
+  - "tools/manifest-signer"

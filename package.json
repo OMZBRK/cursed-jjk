@@ -15,7 +15,8 @@
     "api:dev": "pnpm --filter @cursed/api start:dev",
     "api:build": "pnpm --filter @cursed/api build",
     "infra:up": "docker compose -f infra/docker-compose.yml up -d",
-    "infra:down": "docker compose -f infra/docker-compose.yml down"
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "manifest": "pnpm --filter @cursed/manifest-signer dev"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

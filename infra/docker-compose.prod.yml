@@ -1,0 +1,64 @@
+# Cursed Floors — production stack (API + Postgres).
+#
+# Runs next to the Reborn stack on the same VPS and is published through
+# Reborn's Caddy: https://api.reborn-rp.com/cursed/* → cursed-api:3000.
+# The API joins Reborn's edge network so Caddy can reach it; Postgres stays on
+# a private network. See docs/operations/deploy.md.
+#
+#   docker compose -f infra/docker-compose.prod.yml --env-file infra/.env.prod up -d --build
+name: cursed-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cursed-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cursed
+      POSTGRES_USER: cursed
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in infra/.env.prod}
+    volumes:
+      - cursed_postgres_data:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cursed -d cursed"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    image: cursed-api:latest
+    container_name: cursed-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://cursed:${POSTGRES_PASSWORD}@postgres:5432/cursed?schema=public
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      JWT_ISSUER: cursed-floors
+      JWT_AUDIENCE: cursed-floors
+      CURSED_PLAY_TOKEN_SECRET: ${CURSED_PLAY_TOKEN_SECRET:?set CURSED_PLAY_TOKEN_SECRET}
+      CURSED_SERVER_HOST: ${CURSED_SERVER_HOST:-}
+      CURSED_SERVER_PORT: ${CURSED_SERVER_PORT:-25565}
+      CURSED_SERVER_ID: ${CURSED_SERVER_ID:-}
+      CURSED_SERVER_IDS: ${CURSED_SERVER_IDS:-}
+      CURSED_SERVER_ADDRESSES: ${CURSED_SERVER_ADDRESSES:-}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
+      DISCORD_REDIRECT_URI: ${DISCORD_REDIRECT_URI:-https://api.reborn-rp.com/cursed/v1/auth/discord/callback}
+    networks: [internal, edge]
+
+networks:
+  internal: {}
+  edge:
+    external: true
+    name: reborn-prod_reborn-edge
+
+volumes:
+  cursed_postgres_data:

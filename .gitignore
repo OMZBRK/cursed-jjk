@@ -32,3 +32,6 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 .claude/
+
+# Signing keys and generated manifests (never commit private keys)
+secrets/

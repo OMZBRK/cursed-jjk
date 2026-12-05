@@ -1,0 +1,24 @@
+{
+  "name": "@cursed/manifest-signer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ed25519 CLI that signs the Cursed Floors mods manifest",
+  "type": "module",
+  "bin": {
+    "cursed-manifest": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
