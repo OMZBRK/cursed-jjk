@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0-dev",
-  "minecraftVersion": "26.2",
+  "version": "0.1.1-dev",
+  "minecraftVersion": "26.3",
   "issuedAt": "2026-12-05T00:00:00.000Z",
   "expiresAt": "2027-12-05T00:00:00.000Z",
   "minLauncherVersion": "0.1.0",

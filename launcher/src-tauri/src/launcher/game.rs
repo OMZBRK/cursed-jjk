@@ -46,7 +46,7 @@ use crate::storage::secrets::SecretKey;
 /// En attendant, lisible via CURSED_MC_VERSION pour faciliter l'alignement
 /// avec le serveur de dev sans recompiler.
 pub(crate) fn minecraft_version() -> String {
-    std::env::var("CURSED_MC_VERSION").unwrap_or_else(|_| "26.2".into())
+    std::env::var("CURSED_MC_VERSION").unwrap_or_else(|_| "26.3".into())
 }
 
 /// Token MC factice utilisé quand l'auth dev (sans Microsoft) est en cours.

@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
@@ -16,7 +16,8 @@ import { formatIpcError, isIpcErrorKind } from "../lib/errors";
 import { MicrosoftLoginButton } from "../components/login/MicrosoftLoginButton";
 import { SavedAccountsCarousel } from "../components/login/SavedAccountsCarousel";
 import { MinecraftHead } from "../components/login/MinecraftHead";
-import { DiscordGlyph } from "../components/home/FooterMega";
+import { DiscordGlyph } from "../lib/discord";
+import { DomainSeal } from "../components/home/DomainSeal";
 import { useDiscordLink } from "../hooks/use-discord-link";
 import type { SavedAccount } from "../lib/types";
 
@@ -149,6 +150,34 @@ export function Login() {
     <div className="cf-welcome">
       <WelcomeBackdrop />
 
+      <aside className="cf-welcome-brand">
+        <div className="cf-welcome-kicker">
+          <span className="cf-tag">Season 0</span>
+          <span>Closed beta · Pre-production</span>
+        </div>
+        <h1 className="cf-welcome-logo">
+          Cursed<span>Floors</span>
+        </h1>
+        <p className="cf-welcome-tagline">
+          Japan is sealed into 49 Floors. Sorcerers climb them together, floor by floor.
+          Die once and your character is gone for good.
+        </p>
+        <ul className="cf-welcome-facts">
+          <li>
+            <b>01</b>
+            <span>Life</span>
+          </li>
+          <li>
+            <b>49</b>
+            <span>Floors</span>
+          </li>
+          <li>
+            <b>F1</b>
+            <span>Kyoto</span>
+          </li>
+        </ul>
+      </aside>
+
       <div className="cf-welcome-center">
         <motion.section
           className="cf-welcome-card no-drag"
@@ -156,10 +185,9 @@ export function Login() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
         >
-          <div className="cf-welcome-mark" aria-hidden>
-            呪
+          <div className="cf-welcome-head">
+            <h2 className="cf-welcome-title">{phase === "done" ? "Ready" : "Sign in"}</h2>
           </div>
-          <h1 className="cf-welcome-title">Cursed Floors</h1>
           <p className="cf-welcome-sub">
             {phase === "done"
               ? "You're all set. Survive the Floors."
@@ -189,7 +217,7 @@ export function Login() {
               done={
                 user?.discord && (
                   <span className="cf-welcome-done">
-                    <DiscordGlyph className="h-3.5 w-3.5 text-[#8b93f8]" />
+                    <DiscordGlyph className="h-3.5 w-3.5" />
                     <span className="cf-welcome-done-name">@{user.discord.username}</span>
                   </span>
                 )
@@ -225,7 +253,7 @@ export function Login() {
                 <Fade key="wait">
                   <div className="cf-welcome-wait">
                     <div className="cf-welcome-wait-line">
-                      <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent-bright)]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[var(--color-accent)]" />
                       <span>Waiting for Discord…</span>
                     </div>
                     <p className="cf-welcome-wait-hint">
@@ -310,26 +338,12 @@ export function Login() {
   );
 }
 
-/** CSS/SVG-only backdrop: night sky, sealed-Japan barrier, torii gate and
- *  drifting talismans. No third-party artwork. */
+/** CSS/SVG-only backdrop: the domain seal (same as Home) on a fine grid.
+ *  No third-party artwork. */
 function WelcomeBackdrop() {
   return (
     <div className="cf-welcome-bg" aria-hidden>
-      <div className="cf-welcome-moon" />
-      <span className="cf-welcome-kanji">四十九層</span>
-      <svg className="cf-welcome-torii" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
-        <path d="M18 52c60 14 304 14 364 0l-8 26c-56 10-292 10-348 0z" />
-        <rect x="44" y="96" width="312" height="16" rx="2" />
-        <rect x="88" y="70" width="24" height="230" />
-        <rect x="288" y="70" width="24" height="230" />
-        <rect x="190" y="78" width="20" height="34" />
-      </svg>
-      <div className="cf-welcome-talismans">
-        {Array.from({ length: 7 }, (_, i) => (
-          <span key={i} className="cf-welcome-talisman" style={{ "--i": i } as CSSProperties} />
-        ))}
-      </div>
-      <div className="cf-welcome-veil" />
+      <DomainSeal className="cf-welcome-seal" />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { Suspense, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
-import { Sidebar } from "./Sidebar";
+import { Rail } from "./shell/Rail";
+import { TopBar } from "./shell/TopBar";
+import { StatusBar } from "./shell/StatusBar";
 import { DiagnosticToast } from "./DiagnosticToast";
 import { OfflineBanner } from "./system/OfflineBanner";
 import { GameCrashModal } from "./system/GameCrashModal";
@@ -18,7 +20,7 @@ import { useAuthStore } from "../stores/auth-store";
 // while hidden).
 const ACCESS_REFRESH_MS = 10 * 60_000;
 
-// AppShell: 232px rail + 1fr main. WindowControls + drag region are rendered
+// AppShell: 72px icon rail + main (top bar, page, status bar). WindowControls + drag region are rendered
 // from App.tsx (top-level).
 //
 // System modals and the offline banner live here as they only make sense
@@ -96,8 +98,9 @@ export function AuthenticatedLayout() {
       >
         Skip to content
       </button>
-      <Sidebar />
-      <main className="relative flex flex-1 flex-col overflow-hidden bg-transparent">
+      <Rail />
+      <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-transparent">
+        <TopBar />
         <OfflineBanner />
         {/* Suspense and error boundary ABOVE the keyed container: during a
             navigation the current page stays visible until the next chunk is
@@ -119,6 +122,7 @@ export function AuthenticatedLayout() {
             </div>
           </Suspense>
         </RouteErrorBoundary>
+        <StatusBar />
       </main>
       <DiagnosticToast />
       <GameCrashModal />

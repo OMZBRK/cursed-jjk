@@ -45,8 +45,8 @@ export const RULES_CATEGORIES: RulesCategory[] = [
     id: "permadeath",
     num: 1,
     name: "Permadeath",
-    color: "#e5352c",
-    glow: "rgba(229, 53, 44, 0.4)",
+    color: "#e3232c",
+    glow: "rgba(227, 35, 44, 0.35)",
     silhouette: (
       <path d="M50 14c-17 0-30 12-30 28 0 9 4 16 10 21v13h40V63c6-5 10-12 10-21 0-16-13-28-30-28zm-11 26a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm22 0a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM40 80h20v6H40z" />
     ),
@@ -73,8 +73,8 @@ export const RULES_CATEGORIES: RulesCategory[] = [
     id: "zones",
     num: 2,
     name: "Zones & PvP",
-    color: "#7290ff",
-    glow: "rgba(114, 144, 255, 0.4)",
+    color: "#e3232c",
+    glow: "rgba(227, 35, 44, 0.35)",
     silhouette: (
       <path d="M20 22h60v8H20zm8 12h44v4H28zm4 4h7v40h-7zm29 0h7v40h-7z" />
     ),
@@ -97,8 +97,8 @@ export const RULES_CATEGORIES: RulesCategory[] = [
     id: "fair-play",
     num: 3,
     name: "Fair play",
-    color: "#efedf3",
-    glow: "rgba(239, 237, 243, 0.3)",
+    color: "#e3232c",
+    glow: "rgba(227, 35, 44, 0.35)",
     silhouette: (
       <path d="M50 12 22 24v22c0 18 12 33 28 40 16-7 28-22 28-40V24zm-6 50L32 50l5-5 7 7 19-19 5 5z" />
     ),
@@ -121,8 +121,8 @@ export const RULES_CATEGORIES: RulesCategory[] = [
     id: "economy",
     num: 4,
     name: "Economy & shop",
-    color: "#9e9baa",
-    glow: "rgba(158, 155, 170, 0.3)",
+    color: "#e3232c",
+    glow: "rgba(227, 35, 44, 0.35)",
     silhouette: (
       <path d="M50 16a34 34 0 1 0 0 68 34 34 0 0 0 0-68zm4 52v6h-8v-6c-6-1-10-5-10-11h8c0 3 3 5 6 5s6-1 6-4-3-4-7-5c-6-2-12-4-12-11 0-5 4-9 9-10v-6h8v6c5 1 9 5 9 10h-8c0-2-2-4-5-4s-5 1-5 3 2 3 7 5c6 2 12 4 12 11 0 6-4 10-10 11z" />
     ),

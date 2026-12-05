@@ -2,7 +2,7 @@ import { useNavigate } from "react-router";
 import { Check, Info, Link2, RefreshCw, User2 } from "lucide-react";
 import pkg from "../../../package.json";
 import { DISCORD_INVITE_URL } from "../../lib/content";
-import { openDiscordInvite } from "../../components/home/DiscordCard";
+import { openDiscordInvite } from "../../lib/discord";
 import { Card, Row } from "./ui";
 
 const LINK_BUTTON =

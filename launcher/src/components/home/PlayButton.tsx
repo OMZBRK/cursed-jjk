@@ -384,10 +384,10 @@ export function PlayButton() {
   // Layout: the stack takes the (fixed) width of Home's action column; the
   // caption and error box stay within it and wrap instead of widening it.
   return (
-    <div className="flex w-full min-w-0 flex-col items-center gap-3">
+    <div className="cf-play-stack flex w-full min-w-0 flex-col items-start gap-2">
       {/* The liquid bar's height (84 px) is reserved for the button too:
           going from "Play" to "Preparing" shifts nothing. */}
-      <div className="flex min-h-[84px] w-full items-center justify-center">
+      <div className="flex min-h-[66px] w-full items-center justify-start">
         {demoProgress != null ? (
           <LiquidProgress progress={demoProgress} title="Downloading" />
         ) : isBlocked && !isRunning ? (
@@ -407,7 +407,7 @@ export function PlayButton() {
       </div>
 
       <div
-        className="min-h-5 max-w-full text-center text-[11px] uppercase tracking-[0.18em] text-foreground-muted"
+        className="cf-play-caption min-h-5 max-w-full text-left"
         aria-live="polite"
       >
         {caption}
@@ -418,7 +418,7 @@ export function PlayButton() {
           in-game and error states keep the same height: since the column is
           centred, every state change used to make the button jump and push
           the News down. */}
-      <div className="flex min-h-[52px] w-full items-start justify-center">
+      <div className="flex min-h-[34px] w-full items-start justify-start">
         {error ? (
           <div
             role="alert"
@@ -551,14 +551,9 @@ function ErrorAction({
 function LockedButton({ label }: { label: string }) {
   return (
     <div className="group relative inline-block">
-      <button
-        type="button"
-        disabled
-        className="inline-flex items-center gap-3 rounded-[14px] border border-border-strong bg-surface-elevated px-9 py-4 font-display text-[28px] tracking-[0.08em] text-foreground-muted"
-        style={{ minWidth: 240, cursor: "not-allowed" }}
-      >
-        <Lock className="h-[22px] w-[22px]" strokeWidth={2.2} />
-        <span>{label}</span>
+      <button type="button" disabled className="cf-play-btn cf-play-btn--locked">
+        <span className="cf-play-btn-icon"><Lock className="h-[20px] w-[20px]" strokeWidth={2.2} /></span>
+        <span className="cf-play-btn-label">{label}</span>
       </button>
     </div>
   );
@@ -582,21 +577,16 @@ function PrimaryButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`cf-pulse-glow group relative flex items-center justify-center rounded-[14px] px-12 py-4 font-display text-[28px] tracking-[0.08em] text-white transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-default disabled:opacity-80 disabled:hover:translate-y-0 ${FOCUS_RING} focus-visible:outline-[var(--color-gold-bright)]`}
-      style={{
-        background: "linear-gradient(180deg, var(--color-accent-hover) 0%, var(--color-accent) 100%)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        minWidth: 240,
-      }}
+      className={`cf-play-btn ${FOCUS_RING}`}
     >
-      <span className="absolute left-5 flex items-center">
+      <span className="cf-play-btn-icon">
         {checking ? (
-          <RefreshCw className="h-[26px] w-[26px] animate-spin" strokeWidth={2} />
+          <RefreshCw className="h-[22px] w-[22px] animate-spin" strokeWidth={2.25} />
         ) : (
-          <Play className="h-[26px] w-[26px]" strokeWidth={2} fill="currentColor" />
+          <Play className="h-[22px] w-[22px]" strokeWidth={2} fill="currentColor" />
         )}
       </span>
-      <span className="text-center">{label}</span>
+      <span className="cf-play-btn-label">{label}</span>
     </button>
   );
 }

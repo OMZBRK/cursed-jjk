@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import "./styles/globals.css";
+import "./styles/cursed.css";
 
 async function start(): Promise<void> {
   const { App } = await import("./App");

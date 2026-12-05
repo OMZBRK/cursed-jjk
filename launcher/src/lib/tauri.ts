@@ -27,8 +27,12 @@ export async function invoke<T = unknown>(
   args?: Record<string, unknown>,
 ): Promise<T> {
   if (!isTauriRuntime) {
-    // Browser-only dev mode (vite dev without Tauri): log and no-op.
-    console.warn(`[tauri] invoke('${cmd}') ignored : not running in Tauri.`);
+    // Browser-only dev mode (vite dev without Tauri): preview fixtures so
+    // screens can be designed in a browser; no-op in any other build.
+    if (import.meta.env.DEV) {
+      const { previewInvoke } = await import("../dev/preview-fixtures");
+      return previewInvoke(cmd, args) as T;
+    }
     return undefined as T;
   }
   return tauriInvoke<T>(cmd, args);

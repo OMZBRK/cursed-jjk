@@ -49,10 +49,10 @@ function preloadWhenIdle(): () => void {
   return () => window.clearTimeout(id);
 }
 
-// Sidebar rail width, used to place the non-draggable spacer above the
-// sidebar when signed in (its top 32px hold the clickable brand lockup, which
-// the drag area must not swallow). Must match .cf-rail in globals.css (232px).
-const SIDEBAR_WIDTH = 232;
+// Icon rail width, used to place the non-draggable spacer above the rail
+// when signed in (its top holds the clickable brand seal, which the drag
+// area must not swallow). Must match .cf-rail2 in styles/cursed.css.
+const SIDEBAR_WIDTH = 72;
 const DRAG_HEIGHT = 32;
 
 export function App() {

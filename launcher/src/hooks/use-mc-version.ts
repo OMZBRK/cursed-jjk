@@ -4,7 +4,7 @@ import { getGameInfo } from "../lib/launcher";
 // Minecraft version targeted by the launcher (CURSED_MC_VERSION in Rust),
 // read once per session via launcher_game_info.
 // Fallback = game.rs default until the IPC answers.
-const FALLBACK = "26.2";
+const FALLBACK = "26.3";
 let cached: Promise<string> | null = null;
 
 export function useMcVersion(): string {
