@@ -1,0 +1,32 @@
+# Normalise text files to LF in the repo.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ── Git LFS (mandatory, see docs/KICKOFF.md §4.2) ──
+# Maps & builds
+*.world filter=lfs diff=lfs merge=lfs -text
+*.schem filter=lfs diff=lfs merge=lfs -text
+*.schematic filter=lfs diff=lfs merge=lfs -text
+*.litematic filter=lfs diff=lfs merge=lfs -text
+*.nbt filter=lfs diff=lfs merge=lfs -text
+# 3D
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.bbmodel filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+# Heavy textures & sources
+resourcepack/**/*.png filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.kra filter=lfs diff=lfs merge=lfs -text
+*.aseprite filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+# Audio
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+# Video
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text

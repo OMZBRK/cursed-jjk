@@ -1,0 +1,33 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+target/
+build/
+out/
+.gradle/
+run/
+
+# Secrets — never commit real values, use the *.env.example files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+
+# Exported Minecraft worlds do not go in Git (release asset or server storage)
+maps/exports/
+**/region/*.mca
+
+# Logs & OS / editor noise
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
