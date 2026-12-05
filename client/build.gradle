@@ -1,6 +1,7 @@
 // Cursed Floors client mod: boot loading screen, "press any key" pre-menu and
 // main menu (black & red, launcher fonts), one-click join to the game server.
-// Fabric Loader only (no Fabric API) so the launcher ships a single jar.
+// Fabric Loader + the two Fabric API modules it needs, bundled, so the
+// launcher ships a single jar.
 
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
@@ -31,6 +32,12 @@ configurations.configureEach {
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Mod assets (fonts) are only added to the resource manager by Fabric's
+    // resource loader. Bundled inside our jar (jar-in-jar) so players still
+    // get a single file and no full Fabric API.
+    include(implementation(fabricApi.module("fabric-resource-loader-v1", project.fabric_version)))
+    include(implementation(fabricApi.module("fabric-api-base", project.fabric_version)))
 }
 
 processResources {

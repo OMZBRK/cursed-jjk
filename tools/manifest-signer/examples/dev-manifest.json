@@ -1,15 +1,15 @@
 {
-  "version": "0.1.2-dev",
+  "version": "0.2.0-dev",
   "minecraftVersion": "26.3",
-  "issuedAt": "2026-12-05T17:47:02.000Z",
+  "issuedAt": "2026-12-05T18:25:47.000Z",
   "expiresAt": "2027-12-05T00:00:00.000Z",
   "minLauncherVersion": "0.1.0",
   "files": [
     {
-      "path": "mods/cursed-client-0.1.0.jar",
-      "sha256": "134881eddf23c2eb332870070a97314c361172e7fadf3bde7c2a9488f0da1da6",
-      "size": 391296,
-      "url": "https://github.com/OMZBRK/cursed-jjk/releases/download/v0.1.0/cursed-client-0.1.0.jar",
+      "path": "mods/cursed-client-0.2.0.jar",
+      "sha256": "af347c31e55b04c1ca164b4a3b1b7f8c0ccefde450c24a4c7042825bbb0ce878",
+      "size": 205748,
+      "url": "https://github.com/OMZBRK/cursed-jjk/releases/download/v0.1.0/cursed-client-0.2.0.jar",
       "required": true
     }
   ]
