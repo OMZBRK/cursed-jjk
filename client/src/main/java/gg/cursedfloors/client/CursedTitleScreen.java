@@ -4,13 +4,13 @@ import gg.cursedfloors.client.menu.Colors;
 import gg.cursedfloors.client.menu.MenuDraw;
 import gg.cursedfloors.client.menu.MenuEntryButton;
 import gg.cursedfloors.client.menu.QuitConfirmScreen;
+import gg.cursedfloors.client.options.CursedOptionsScreen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -61,7 +61,7 @@ public final class CursedTitleScreen extends Screen {
         y = addEntry("NEWS", true, ENTRY_SCALE, ENTRY_H, y, b -> {}, false);
         y = addEntry("BOUTIQUE", true, ENTRY_SCALE, ENTRY_H, y, b -> {}, false);
         y = addEntry("OPTIONS", false, ENTRY_SCALE, ENTRY_H, y,
-            b -> mc.gui.setScreen(new OptionsScreen(this, mc.options)), false);
+            b -> mc.gui.setScreen(new CursedOptionsScreen(this)), false);
         addEntry("QUITTER", false, ENTRY_SCALE, ENTRY_H, y, b -> mc.gui.setScreen(new QuitConfirmScreen(this)), false);
 
         if (FabricLoader.getInstance().isDevelopmentEnvironment() || Boolean.getBoolean("cursed.devMenu")) {
