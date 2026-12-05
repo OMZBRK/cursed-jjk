@@ -1,0 +1,28 @@
+{
+  "name": "cursed-floors",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Cursed Floors monorepo: Tauri launcher, NestJS API, Fabric client mod, server plugins, maps and tooling.",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "launcher:dev": "pnpm --filter @cursed/launcher tauri dev",
+    "launcher:build": "pnpm --filter @cursed/launcher tauri build",
+    "launcher:typecheck": "pnpm --filter @cursed/launcher exec tsc -b",
+    "api:dev": "pnpm --filter @cursed/api start:dev",
+    "api:build": "pnpm --filter @cursed/api build",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "prisma"
+    ]
+  }
+}
