@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Cursed Floors Launcher</title>
+    <!-- Self-hosted fonts (public/fonts, declared via @font-face in
+         globals.css): no Google Fonts calls, so the launcher looks the same
+         offline. Preloaded so the splash and first page paint in the right
+         font straight away. -->
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bebas-neue.ttf" as="font" type="font/ttf" crossorigin />
+    <!-- Inline pre-React styles: avoid a white flash before Vite + React mount.
+         The background colour must match var(--color-background) in globals.css. -->
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #060607;
+        color: #f0eff2;
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      #cf-preload {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background:
+          radial-gradient(ellipse 60% 50% at 85% 0%,
+            rgba(227, 35, 44, 0.08) 0%,
+            transparent 60%),
+          #060607;
+        transition: opacity 280ms ease-out, visibility 280ms;
+      }
+      #cf-preload.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .cf-preload-title {
+        font-family: "Bebas Neue", "Impact", sans-serif;
+        font-size: min(88px, 11vw);
+        letter-spacing: 0.08em;
+        line-height: 0.9;
+        margin: 0;
+        color: #ffffff;
+        animation: cf-preload-fade-in 600ms ease-out;
+      }
+      .cf-preload-tagline {
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #5f5e66;
+        margin: 0;
+        animation: cf-preload-fade-in 600ms 200ms ease-out both;
+      }
+      .cf-preload-bar {
+        width: 220px;
+        height: 2px;
+        background: #1d1d22;
+        overflow: hidden;
+        position: relative;
+        animation: cf-preload-fade-in 600ms 350ms ease-out both;
+      }
+      .cf-preload-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        background: #e3232c;
+        animation: cf-preload-bar-slide 1.4s ease-in-out infinite;
+      }
+      @keyframes cf-preload-bar-slide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(350%); }
+      }
+      @keyframes cf-preload-fade-in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      /* Reduced motion (Windows setting): bar frozen in the centre, no
+         slide-in. */
+      @media (prefers-reduced-motion: reduce) {
+        .cf-preload-title,
+        .cf-preload-tagline,
+        .cf-preload-bar {
+          animation: none;
+        }
+        .cf-preload-bar::after {
+          animation: none;
+          transform: translateX(75%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preload splash: visible before React mounts. main.tsx removes it once React is ready. -->
+    <div id="cf-preload">
+      <h1 class="cf-preload-title">CURSED <span style="color:#e3232c">FLOORS</span></h1>
+      <p class="cf-preload-tagline">Permadeath MMORPG · Loading</p>
+      <div class="cf-preload-bar" role="progressbar" aria-label="Loading the launcher"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
