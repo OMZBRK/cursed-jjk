@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gg.cursedfloors.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GuiSetScreenMixin",
+    "LoadingOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
