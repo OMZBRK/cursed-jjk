@@ -5,7 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "GuiSetScreenMixin",
-    "LoadingOverlayMixin"
+    "LoadingOverlayMixin",
+    "MenuScaleScreenMixin",
+    "MenuScaleResizeMixin",
+    "OptionsSubScreenAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
