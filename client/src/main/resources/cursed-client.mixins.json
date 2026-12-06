@@ -8,7 +8,8 @@
     "LoadingOverlayMixin",
     "MenuScaleScreenMixin",
     "MenuScaleResizeMixin",
-    "OptionsSubScreenAccessor"
+    "OptionsSubScreenAccessor",
+    "ScreenPanoramaMixin"
   ],
   "injectors": {
     "defaultRequire": 1

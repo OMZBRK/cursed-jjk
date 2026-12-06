@@ -1,6 +1,7 @@
 package gg.cursedfloors.client;
 
 import gg.cursedfloors.client.menu.Colors;
+import gg.cursedfloors.client.menu.MenuBackdrop;
 import gg.cursedfloors.client.menu.MenuDraw;
 import gg.cursedfloors.client.menu.MenuEntryButton;
 import gg.cursedfloors.client.menu.QuitConfirmScreen;
@@ -11,6 +12,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -26,8 +28,8 @@ import net.minecraft.sounds.SoundEvents;
  *   <li>SPLASH (once per session): dark veil, CURSED / FLOORS wordmark, pulsing
  *       "APPUIE SUR UNE TOUCHE", credits at the bottom. Any key or click opens the menu.</li>
  *   <li>MENU: JOUER (bigger, joins the server the launcher passes, players online on hover),
- *       NEWS and BOUTIQUE (placeholders), OPTIONS, QUITTER (confirm modal). Version top-right,
- *       credits bottom-right.</li>
+ *       AUTRES SERVEURS (vanilla server list), NEWS and BOUTIQUE (placeholders), OPTIONS,
+ *       QUITTER (confirm modal). Version top-right, credits bottom-right.</li>
  * </ul>
  * Background: near-black to deep red gradient, side vignette and slow rising red embers.
  */
@@ -37,8 +39,6 @@ public final class CursedTitleScreen extends Screen {
     public static final float ENTRY_SCALE = 2.0f, ENTRY_SCALE_PRIMARY = 2.8f;
     public static final int ENTRY_H = 22, ENTRY_H_PRIMARY = 32, ENTRY_GAP = 6;
 
-    private static final int BG_TOP = 0xFF070708;
-    private static final int BG_BOTTOM = 0xFF2A0709;
     private static final String PROMPT = "APPUIE SUR UNE TOUCHE";
     private static final String CREDIT_1 = "CURSED FLOORS 2026 - TOUS DROITS RESERVES";
     private static final String CREDIT_2 = "SERVEUR NON AFFILIE A MOJANG NI A MICROSOFT";
@@ -55,9 +55,12 @@ public final class CursedTitleScreen extends Screen {
         if (!splashDone) return;
 
         Minecraft mc = this.minecraft;
-        int y = menuStartY(this.height, 5);
+        int y = menuStartY(this.height, 6);
         y = addEntry("JOUER", false, ENTRY_SCALE_PRIMARY, ENTRY_H_PRIMARY, y, b -> ServerTarget.join(mc, this),
             true);
+        // Any other server: vanilla list (add, edit, direct connection).
+        y = addEntry("AUTRES SERVEURS", false, ENTRY_SCALE, ENTRY_H, y,
+            b -> mc.gui.setScreen(new JoinMultiplayerScreen(this)), false);
         y = addEntry("NEWS", true, ENTRY_SCALE, ENTRY_H, y, b -> {}, false);
         y = addEntry("BOUTIQUE", true, ENTRY_SCALE, ENTRY_H, y, b -> {}, false);
         y = addEntry("OPTIONS", false, ENTRY_SCALE, ENTRY_H, y,
@@ -131,40 +134,7 @@ public final class CursedTitleScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        int w = this.width, h = this.height;
-        // dark -> deep red, eased so the red sits low
-        int steps = 48;
-        for (int i = 0; i < steps; i++) {
-            float t0 = (float) i / steps, t1 = (float) (i + 1) / steps;
-            int y0 = Math.round(h * t0), y1 = Math.round(h * t1);
-            g.fillGradient(0, y0, w, y1, Colors.lerp(BG_TOP, BG_BOTTOM, t0 * t0), Colors.lerp(BG_TOP, BG_BOTTOM, t1 * t1));
-        }
-        int band = Math.max(48, w / 6);
-        MenuDraw.horizontalFade(g, 0, 0, band, h, 0x66000000, 0x00000000);
-        MenuDraw.horizontalFade(g, w - band, 0, band, h, 0x00000000, 0x66000000);
-        drawEmbers(g, w, h);
-        int scrim = Math.max(64, h / 5);
-        MenuDraw.verticalFade(g, 0, 0, w, scrim, 0x66000000, 0x00000000);
-        MenuDraw.verticalFade(g, 0, h - scrim, w, scrim, 0x00000000, 0x88000000);
-    }
-
-    /** Slow rising red embers (cursed energy), deterministic from time, no state. */
-    private static void drawEmbers(GuiGraphicsExtractor g, int w, int h) {
-        long now = System.currentTimeMillis();
-        for (int i = 0; i < 46; i++) {
-            long seed = i * 2654435761L;
-            float speed = 9f + (seed >>> 7 & 15);          // px per second
-            float period = (h + 40) / speed;
-            float phase = (seed >>> 3 & 1023) / 1023f;
-            float t = ((now / 1000f) / period + phase) % 1f;
-            int y = Math.round(h + 20 - t * (h + 40));
-            float sway = (float) Math.sin(now / 1400.0 + i) * 6f;
-            int x = Math.round(((seed >>> 11 & 4095) / 4095f) * w + sway);
-            int size = 1 + (int) (seed >>> 17 & 1) + (h > 400 ? 1 : 0);
-            float life = (float) Math.sin(t * Math.PI);
-            int col = Colors.withAlpha((seed >>> 19 & 1) == 0 ? Colors.ACCENT : 0xFFFF6B5A, 0.25f + 0.65f * life);
-            g.fill(x, y, x + size, y + size, col);
-        }
+        MenuBackdrop.draw(g, this.width, this.height);
     }
 
     @Override
