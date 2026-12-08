@@ -5,7 +5,7 @@ Fabric client mod (`cursed-client`) for Minecraft 26.3. Needs no separate Fabric
 What it does today:
 
 - **Loading screen:** near-black instead of Mojang red, red mark and thin red progress bar.
-- **Pre-menu:** the animated shrine scene alone with a pulsing "APPUIE SUR UNE TOUCHE", once per session.
+- **Pre-menu:** the animated shrine scene alone with a small "Appuie sur" and a space bar key, once per session (any key or click works).
 - **Main menu (Reborn layout, black and red):** CURSED / FLOORS wordmark and vertical menu on the left, over the same scene.
   - JOUER joins the server the launcher passes (`-Dcursed.server.host` / `-Dcursed.server.port`) and shows the players online on hover (`-Dcursed.apiUrl` + `/server/status`). Without these properties it opens the server list.
   - AUTRES SERVEURS opens the vanilla server list: add, edit, direct connection.
@@ -14,7 +14,7 @@ What it does today:
 - **Menu scene (`scene/MenuScene`):** cedars framing a torii in a lake and a temple under a red moon, with parallax, mist, crows and embers. Also behind vanilla screens out of game instead of the panorama. Textures: `python tools/scenes/gen_menu_scene.py`.
 - **Connection scene (`scene/VeilScene`):** a sorcerer on a rooftop while a black veil comes down over the city as the connection, the server resource pack and the world load; it falls when the world is ready, then the game fades in. Servers only, single player keeps the vanilla loading screen. Escape cancels while connecting. Textures: `python tools/scenes/gen_veil_scene.py`.
 - **Scale (`ui/MenuScale`):** our menus use the GUI scale closest to a 540 px logical height, whatever the player's GUI scale, which is never changed.
-- **Font:** ArcadePix in all our menus (pixel font, same as the Reborn menus).
+- **Fonts:** ArcadePix in all our menus (pixel font, same as the Reborn menus). Only the pre-menu prompt uses Belleza, thin and smooth (`font/prompt_<GUI scale>.json`).
 
 ## Build
 
@@ -32,4 +32,4 @@ Upload the jar (GitHub release asset), add it to the manifest `files` as `mods/c
 
 Planned: HUD (HP, cursed energy, Grade), the `cursed:auth` play-token handshake, in-game menus.
 
-Font: ArcadePix by Reekee (`src/main/resources/assets/cursed/font/arcadepix.ttf`).
+Fonts (`src/main/resources/assets/cursed/font/`): ArcadePix by Reekee; Belleza by The Belleza Project Authors, SIL Open Font License 1.1 (`src/main/resources/LICENSE-belleza-OFL.txt`).

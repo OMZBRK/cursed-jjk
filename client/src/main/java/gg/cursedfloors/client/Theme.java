@@ -6,7 +6,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 
-/** Palette and font: one font everywhere, ArcadePix (pixel), like the Reborn menus. */
+/** Palette and fonts: ArcadePix (pixel) everywhere, like the Reborn menus, except the pre-menu prompt (Belleza). */
 public final class Theme {
     private Theme() {}
 
@@ -26,6 +26,15 @@ public final class Theme {
 
     /** Pixel font: draw at whole scales (1, 2, 3...) so pixels stay square. */
     public static MutableComponent text(String s) { return Component.literal(s).setStyle(ARCADE); }
+
+    /**
+     * Thin smooth font of the pre-menu prompt, at scale 1. One font file per GUI scale: its oversampling matches the
+     * screen pixels, which keeps the thin strokes sharp.
+     */
+    public static MutableComponent prompt(String s, int guiScale) {
+        return Component.literal(s).setStyle(Style.EMPTY.withFont(new FontDescription.Resource(
+            Identifier.fromNamespaceAndPath("cursed", "prompt_" + Math.max(1, Math.min(4, guiScale))))));
+    }
 
     /** Same colour, new alpha (0..1). */
     public static int alpha(int argb, float a) {

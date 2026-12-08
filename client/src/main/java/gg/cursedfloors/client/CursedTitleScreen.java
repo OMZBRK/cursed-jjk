@@ -25,7 +25,7 @@ import net.minecraft.sounds.SoundEvents;
  * recoloured black and red for the JJK art direction.
  *
  * <ul>
- *   <li>SPLASH (once per session): the scene alone and a pulsing "APPUIE SUR UNE TOUCHE", bottom left. Any key or
+ *   <li>SPLASH (once per session): the scene alone and a small "Appuie sur [space bar]", bottom left. Any key or
  *       click opens the menu on the same scene.</li>
  *   <li>MENU: JOUER (bigger, joins the server the launcher passes, players online on hover),
  *       AUTRES SERVEURS (vanilla server list), NEWS and BOUTIQUE (placeholders), OPTIONS,
@@ -39,7 +39,7 @@ public final class CursedTitleScreen extends Screen {
     public static final float ENTRY_SCALE = 2.0f, ENTRY_SCALE_PRIMARY = 2.8f;
     public static final int ENTRY_H = 22, ENTRY_H_PRIMARY = 32, ENTRY_GAP = 6;
 
-    private static final String PROMPT = "APPUIE SUR UNE TOUCHE";
+    private static final String PROMPT = "Appuie sur";
     private static final String CREDIT_1 = "CURSED FLOORS 2026 - TOUS DROITS RESERVES";
     private static final String CREDIT_2 = "SERVEUR NON AFFILIE A MOJANG NI A MICROSOFT";
 
@@ -167,12 +167,43 @@ public final class CursedTitleScreen extends Screen {
     private void drawSplash(GuiGraphicsExtractor g, Font f) {
         long age = System.currentTimeMillis() - openedAt;
         if (age < 1800) g.fill(0, 0, this.width, this.height, Colors.withAlpha(0xFF040206, 1f - ease(age / 1800f)));
-        float wave = 0.5f + 0.5f * (float) Math.sin(System.currentTimeMillis() % 2600L / 2600.0 * Math.PI * 2);
-        float a = ease((age - 1300) / 900f) * (0.45f + 0.55f * wave);
-        if (a > 0.02f) {
-            MenuDraw.text(g, f, Theme.text(PROMPT), Math.round(this.width * 0.09f), Math.round(this.height * 0.88f), 2f,
-                Colors.withAlpha(0xFFFFF4EE, a), false);
-        }
+        float a = ease((age - 1300) / 1200f) * 0.92f;
+        if (a <= 0.02f) return;
+        int gui = this.minecraft.getWindow().getGuiScale();
+        int x = Math.round(this.width * 0.09f), y = Math.round(this.height * 0.87f);
+        Component label = Theme.prompt(PROMPT, gui);
+        g.text(f, label, x, y, Colors.withAlpha(0xFFFFF4EE, a), false);
+        drawKey(g, gui, (x + f.width(label)) * gui, (y + 7) * gui, a, age);
+    }
+
+    /**
+     * Space bar key after the prompt (Reborn's key hints: dark box, thin border, pictogram), tapped now and then. Drawn in
+     * screen pixels, sizes given for 1080p; {@code x} is the end of the text, {@code baseline} its baseline.
+     */
+    private static void drawKey(GuiGraphicsExtractor g, int gui, int x, int baseline, float a, long age) {
+        float k = gui / 2f;
+        int w = Math.round(34 * k), h = Math.round(20 * k), px = Math.max(1, Math.round(k)), st = Math.max(1, Math.round(1.5f * k));
+        long beat = age % 2800;
+        boolean down = beat > 2500 && beat < 2680;
+        int x0 = x + Math.round(9 * k), y0 = baseline - Math.round(16 * k) + (down ? 2 * px : 0);
+        g.pose().pushMatrix();
+        g.pose().scale(1f / gui, 1f / gui);
+        if (!down) box(g, x0, y0 + 2 * px, w, h, px, Colors.withAlpha(0xFF6E4A4E, 0.55f * a));      // thickness of the key
+        box(g, x0, y0, w, h, px, Colors.withAlpha(0xFF8A6468, a));
+        box(g, x0 + px, y0 + px, w - 2 * px, h - 2 * px, px, Colors.withAlpha(0xFF1A1114, a));
+        int bw = Math.round(14 * k), bh = Math.round(5 * k), bx = x0 + (w - bw) / 2, by = y0 + (h - bh) / 2 + px;
+        int ink = Colors.withAlpha(0xFFF3F0EA, a);
+        g.fill(bx, by, bx + st, by + bh, ink);
+        g.fill(bx + bw - st, by, bx + bw, by + bh, ink);
+        g.fill(bx + st, by + bh - st, bx + bw - st, by + bh, ink);
+        g.pose().popMatrix();
+    }
+
+    /** Filled box with its four corner pixels cut. */
+    private static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int c, int color) {
+        g.fill(x + c, y, x + w - c, y + c, color);
+        g.fill(x, y + c, x + w, y + h - c, color);
+        g.fill(x + c, y + h - c, x + w - c, y + h, color);
     }
 
     /** CURSED / FLOORS above the entries. */
