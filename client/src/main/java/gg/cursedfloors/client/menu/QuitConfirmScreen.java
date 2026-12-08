@@ -3,6 +3,7 @@ package gg.cursedfloors.client.menu;
 import gg.cursedfloors.client.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import gg.cursedfloors.client.scene.MenuScene;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -31,7 +32,8 @@ public class QuitConfirmScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        g.fill(0, 0, this.width, this.height, Colors.BACKGROUND);
+        MenuScene.draw(g);
+        g.fill(0, 0, this.width, this.height, 0xB0000000);
     }
 
     @Override

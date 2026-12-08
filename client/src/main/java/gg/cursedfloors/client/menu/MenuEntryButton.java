@@ -24,6 +24,7 @@ public class MenuEntryButton extends Button {
     private boolean placeholder;
     private Supplier<String> hoverInfo;
     private float hoverAnim;
+    private long appearAt;
     private long lastFrameMs;
 
     public MenuEntryButton(int x, int y, int width, int height, String text, float scale, Button.OnPress onPress) {
@@ -34,6 +35,12 @@ public class MenuEntryButton extends Button {
 
     public MenuEntryButton placeholder() {
         this.placeholder = true;
+        return this;
+    }
+
+    /** The entry fades and slides in from this time on. */
+    public MenuEntryButton appearAt(long ms) {
+        this.appearAt = ms;
         return this;
     }
 
@@ -56,10 +63,13 @@ public class MenuEntryButton extends Button {
         lastFrameMs = now;
         hoverAnim += ((hot ? 1f : 0f) - hoverAnim) * Math.min(1f, dt * 12f);
 
-        int x0 = getX(), y0 = getY(), h = getHeight();
+        float in = Math.max(0f, Math.min(1f, (now - appearAt) / 350f));
+        if (in <= 0.02f) return;
+        in = 1f - (1f - in) * (1f - in);
+        int x0 = getX() - Math.round((1f - in) * 14f), y0 = getY(), h = getHeight();
         int idle = placeholder ? Colors.FOREGROUND_MUTED : Colors.FOREGROUND_SUBTLE;
         int hover = placeholder ? Colors.FOREGROUND_SUBTLE : Colors.ACCENT_HOVER;
-        int color = Colors.lerp(idle, hover, hoverAnim);
+        int color = Colors.withAlpha(Colors.lerp(idle, hover, hoverAnim), in);
 
         if (hoverAnim > 0.02f) {
             int slide = Math.round((1f - hoverAnim) * -6f);

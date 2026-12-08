@@ -3,6 +3,8 @@ package gg.cursedfloors.client.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import gg.cursedfloors.client.Theme;
+import gg.cursedfloors.client.scene.VeilScene;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.resources.Identifier;
@@ -50,6 +52,11 @@ public abstract class LoadingOverlayMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void cursed$draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a, CallbackInfo ci) {
+        Minecraft mc = Minecraft.getInstance();
+        if (this.fadeIn && mc.gui != null && VeilScene.under(mc.gui.screen())) {   // server pack while joining
+            VeilScene.drawPack(g, this.currentProgress);
+            return;
+        }
         long now = Util.getMillis();
         float out = this.fadeOutStart > -1L ? (now - this.fadeOutStart) / 1000f : -1f;
         float in = this.fadeInStart > -1L ? (now - this.fadeInStart) / 500f : -1f;

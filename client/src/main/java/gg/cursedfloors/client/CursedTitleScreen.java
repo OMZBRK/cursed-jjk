@@ -1,11 +1,11 @@
 package gg.cursedfloors.client;
 
 import gg.cursedfloors.client.menu.Colors;
-import gg.cursedfloors.client.menu.MenuBackdrop;
 import gg.cursedfloors.client.menu.MenuDraw;
 import gg.cursedfloors.client.menu.MenuEntryButton;
 import gg.cursedfloors.client.menu.QuitConfirmScreen;
 import gg.cursedfloors.client.options.CursedOptionsScreen;
+import gg.cursedfloors.client.scene.MenuScene;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -25,13 +25,13 @@ import net.minecraft.sounds.SoundEvents;
  * recoloured black and red for the JJK art direction.
  *
  * <ul>
- *   <li>SPLASH (once per session): dark veil, CURSED / FLOORS wordmark, pulsing
- *       "APPUIE SUR UNE TOUCHE", credits at the bottom. Any key or click opens the menu.</li>
+ *   <li>SPLASH (once per session): the scene alone and a pulsing "APPUIE SUR UNE TOUCHE", bottom left. Any key or
+ *       click opens the menu on the same scene.</li>
  *   <li>MENU: JOUER (bigger, joins the server the launcher passes, players online on hover),
  *       AUTRES SERVEURS (vanilla server list), NEWS and BOUTIQUE (placeholders), OPTIONS,
  *       QUITTER (confirm modal). Version top-right, credits bottom-right.</li>
  * </ul>
- * Background: near-black to deep red gradient, side vignette and slow rising red embers.
+ * Background: {@link MenuScene}.
  */
 public final class CursedTitleScreen extends Screen {
 
@@ -43,7 +43,10 @@ public final class CursedTitleScreen extends Screen {
     private static final String CREDIT_1 = "CURSED FLOORS 2026 - TOUS DROITS RESERVES";
     private static final String CREDIT_2 = "SERVEUR NON AFFILIE A MOJANG NI A MICROSOFT";
 
+    private static final int ENTRIES = 6;
+
     private static boolean splashDone;
+    private static long openedAt, menuAt;
 
     public CursedTitleScreen() {
         super(Component.literal("Cursed Floors"));
@@ -52,10 +55,11 @@ public final class CursedTitleScreen extends Screen {
     @Override
     protected void init() {
         ServerStatus.INSTANCE.refreshSoon();
+        if (openedAt == 0) openedAt = System.currentTimeMillis();
         if (!splashDone) return;
 
         Minecraft mc = this.minecraft;
-        int y = menuStartY(this.height, 6);
+        int y = menuStartY(this.height, ENTRIES);
         y = addEntry("JOUER", false, ENTRY_SCALE_PRIMARY, ENTRY_H_PRIMARY, y, b -> ServerTarget.join(mc, this),
             true);
         // Any other server: vanilla list (add, edit, direct connection).
@@ -78,6 +82,7 @@ public final class CursedTitleScreen extends Screen {
         int w = Math.max(140, MenuEntryButton.labelWidth(this.font, label, scale) + 24);
         MenuEntryButton e = new MenuEntryButton(MENU_X, y, w, h, label, scale, action);
         if (placeholder) e.placeholder();
+        e.appearAt(menuAt + 150 + 70L * this.children().size());
         if (playerCount) {
             e.withHoverInfo(() -> {
                 if (ServerTarget.host() == null) return "LISTE DES SERVEURS";
@@ -108,6 +113,7 @@ public final class CursedTitleScreen extends Screen {
 
     private void advance() {
         splashDone = true;
+        menuAt = System.currentTimeMillis();
         this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
         this.rebuildWidgets();
     }
@@ -134,7 +140,11 @@ public final class CursedTitleScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        MenuBackdrop.draw(g, this.width, this.height);
+        MenuScene.draw(g);
+        if (splashDone) {                                           // darker under the menu
+            float in = ease((System.currentTimeMillis() - menuAt) / 700f);
+            MenuDraw.horizontalFade(g, 0, 0, this.width * 2 / 5, this.height, Colors.withAlpha(0xFF040206, 0.82f * in), 0x00040206);
+        }
     }
 
     @Override
@@ -144,6 +154,7 @@ public final class CursedTitleScreen extends Screen {
             drawSplash(g, f);
         } else {
             ServerStatus.INSTANCE.maybeRefresh();
+            drawWordmark(g, f, ease((System.currentTimeMillis() - menuAt) / 500f));
             MenuDraw.rightAligned(g, f, Theme.text("CURSED FLOORS " + modVersion()), 0.8f, this.width - 14, 12, 0xFFD1D3DA);
             MenuDraw.rightAligned(g, f, Theme.text("ROLEPLAY"), 0.8f, this.width - 14, 20, Colors.ACCENT);
             MenuDraw.rightAligned(g, f, Theme.text(CREDIT_1), 0.6f, this.width - 12, this.height - 17, 0xFFD1D3DA);
@@ -152,28 +163,28 @@ public final class CursedTitleScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, a);
     }
 
+    /** Nothing but the scene and the prompt, bottom left. */
     private void drawSplash(GuiGraphicsExtractor g, Font f) {
-        int w = this.width, h = this.height;
-        g.fill(0, 0, w, h, 0xB8000000);
+        long age = System.currentTimeMillis() - openedAt;
+        if (age < 1800) g.fill(0, 0, this.width, this.height, Colors.withAlpha(0xFF040206, 1f - ease(age / 1800f)));
+        float wave = 0.5f + 0.5f * (float) Math.sin(System.currentTimeMillis() % 2600L / 2600.0 * Math.PI * 2);
+        float a = ease((age - 1300) / 900f) * (0.45f + 0.55f * wave);
+        if (a > 0.02f) {
+            MenuDraw.text(g, f, Theme.text(PROMPT), Math.round(this.width * 0.09f), Math.round(this.height * 0.88f), 2f,
+                Colors.withAlpha(0xFFFFF4EE, a), false);
+        }
+    }
 
-        // wordmark (no logo yet): CURSED / FLOORS, sized from the screen height
-        float s = Math.max(2f, Math.round(h / 135f));
-        int lineH = Math.round(9 * s);
-        int top = Math.round(h * 0.36f) - lineH;
-        MenuDraw.centered(g, f, Theme.text("CURSED"), s, w / 2, top, Colors.WHITE_PURE, true);
-        MenuDraw.centered(g, f, Theme.text("FLOORS"), s, w / 2, top + lineH, Colors.ACCENT, true);
-        int lw = Math.round(f.width(Theme.text("CURSED")) * s);
-        int ly = top + lineH - Math.round(s);
-        g.fill(w / 2 - lw / 2 - 70, ly, w / 2 - lw / 2 - 14, ly + 1, Colors.withAlpha(Colors.ACCENT, 0.7f));
-        g.fill(w / 2 + lw / 2 + 14, ly, w / 2 + lw / 2 + 70, ly + 1, Colors.withAlpha(Colors.ACCENT, 0.7f));
+    /** CURSED / FLOORS above the entries. */
+    private void drawWordmark(GuiGraphicsExtractor g, Font f, float a) {
+        int x = MENU_X + 16, y = menuStartY(this.height, ENTRIES) - 88;
+        MenuDraw.text(g, f, Theme.text("CURSED"), x, y, 4f, Colors.withAlpha(Colors.WHITE_PURE, a), false);
+        MenuDraw.text(g, f, Theme.text("FLOORS"), x, y + 34, 4f, Colors.withAlpha(Colors.ACCENT, a), false);
+    }
 
-        float t = (System.currentTimeMillis() % 1400L) / 1400f;
-        float wave = 0.5f + 0.5f * (float) Math.sin(t * Math.PI * 2.0);
-        int col = (Math.round((0.3f + 0.7f * wave) * 255f) << 24) | 0x00FFFFFF;
-        MenuDraw.trackedCentered(g, f, PROMPT, 1.8f, 0.25f, w / 2, Math.round(h * 0.72f), col);
-
-        MenuDraw.centered(g, f, Theme.text(CREDIT_1), 0.8f, w / 2, h - 20, 0xFFE5E6EA, true);
-        MenuDraw.centered(g, f, Theme.text(CREDIT_2), 0.8f, w / 2, h - 11, 0xFF9C9BA4, true);
+    private static float ease(float t) {
+        t = Math.max(0f, Math.min(1f, t));
+        return t * t * (3 - 2 * t);
     }
 
     private static String modVersion() {
