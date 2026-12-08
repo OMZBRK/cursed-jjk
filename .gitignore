@@ -14,6 +14,7 @@ run/
 .env
 .env.*
 !.env.example
+!.env.*.example
 *.pem
 *.key
 *.jks
@@ -31,3 +32,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.swp
+.claude/
+
+# Signing keys and generated manifests (never commit private keys)
+secrets/

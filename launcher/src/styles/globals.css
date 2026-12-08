@@ -1,0 +1,1897 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CURSED FLOORS — Design tokens (night / cursed red / blue)
+   Palette: near-black surfaces, one red accent (#e3232c), neutral greys.
+   ============================================================ */
+
+@theme {
+  /* ---------- Surfaces: near-black, flat, separated by 1px lines ---------- */
+  --color-background: #060607;
+  --color-surface: #0c0c0e;
+  --color-surface-elevated: #121215;
+  --color-surface-overlay: #19191d;
+  --color-surface-glass: rgba(12, 12, 14, 0.92);
+  --color-border: #1d1d22;
+  --color-border-strong: #2c2c33;
+  --color-hairline: rgba(255, 255, 255, 0.04);
+  --color-muted: #5f5e66;
+
+  /* ---------- Foreground ---------- */
+  --color-foreground: #f0eff2;
+  --color-foreground-subtle: #b9b8c0;
+  --color-foreground-muted: #7f7e88;
+
+  /* ---------- Accent: cursed red (the only colour) ---------- */
+  --color-accent: #e3232c;
+  --color-accent-hover: #ff3a42;
+  --color-accent-pressed: #b0161e;
+  --color-accent-bright: #ff5a60;
+  --color-accent-soft: #2a0a0c;
+  --color-accent-glow: rgba(227, 35, 44, 0.38);
+  --color-accent-glow-strong: rgba(255, 58, 66, 0.55);
+
+  /* ---------- "gold" = secondary highlight, kept neutral (black & red DA) ---------- */
+  --color-gold: #e6e4ea;
+  --color-gold-bright: #ffffff;
+  --color-gold-glow: rgba(255, 255, 255, 0.18);
+  --color-gold-soft: #17171b;
+
+  /* ---------- Semantic states ---------- */
+  --color-success: #3ddc84;
+  --color-success-soft: #0c2a1a;
+  --color-warning: #f0a020;
+  --color-warning-soft: #2e2008;
+  --color-danger: #ff4d4f;
+  --color-danger-soft: #2e0c0d;
+
+  /* ---------- Roles (PLAYER / STAFF / ADMIN) ---------- */
+  --color-role-player: #b9b8c0;
+  --color-role-staff: #f0eff2;
+  --color-role-admin: #e3232c;
+
+  /* ---------- Content pages ---------- */
+  --color-lore: #e3232c;
+  --color-lore-soft: #2a0a0c;
+  --color-lore-glow: rgba(227, 35, 44, 0.3);
+  --color-rules: #e3232c;
+  --color-rules-soft: #2a0a0c;
+  --color-rules-glow: rgba(227, 35, 44, 0.3);
+
+  /* ---------- Typography ---------- */
+  --font-sans:
+    "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display:
+    "Bebas Neue", "Inter", "Impact", sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-jp:
+    "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+
+  /* ---------- Échelle typographique ----------
+     xs → xl reprennent EXACTEMENT les valeurs par défaut de Tailwind (les
+     classes text-xs / text-sm… déjà posées partout ne bougent pas) ; 2xs
+     ajoute le cran des micro-libellés (badges, captions, metadata), très
+     présent dans le launcher. Utilisables en classes (text-2xs) comme en
+     CSS (font-size: var(--text-2xs)). Les tailles intermédiaires (11px,
+     13px, 13.5px) restent en dur tant qu'aucun cran ne les couvre. */
+  --text-2xs: 0.625rem;                /* 10px */
+  --text-2xs--line-height: 1.5;        /* = interligne hérité de Preflight */
+  --text-xs: 0.75rem;                  /* 12px */
+  --text-sm: 0.875rem;                 /* 14px */
+  --text-base: 1rem;                   /* 16px */
+  --text-lg: 1.125rem;                 /* 18px */
+  --text-xl: 1.25rem;                  /* 20px */
+
+  /* ---------- Focus clavier (anneau or de la DA) ---------- */
+  --color-focus-ring: var(--color-accent-bright);
+
+  /* ---------- Radius scale ---------- */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  --radius-card: 6px; /* legacy alias kept for compat */
+
+  /* ---------- Shadows (ambient + contact + hairline highlight interne) ---------- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 var(--color-hairline);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 var(--color-hairline);
+  --shadow-lg: 0 20px 48px -10px rgba(0, 0, 0, 0.7), 0 6px 16px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 var(--color-hairline);
+  --shadow-xl: 0 32px 70px -16px rgba(0, 0, 0, 0.78), 0 10px 24px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 var(--color-hairline);
+  --shadow-glow-accent: 0 0 28px 0 rgba(255, 61, 51, 0.4), 0 0 6px 0 rgba(255, 90, 80, 0.4);
+  --shadow-glow-accent-strong: 0 0 52px 2px rgba(255, 90, 80, 0.5), 0 0 12px 0 rgba(255, 90, 80, 0.65);
+  --shadow-glow-gold: 0 0 24px 0 var(--color-gold-glow), 0 0 4px 0 rgba(240, 239, 242, 0.3);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+/* Polices de l'interface, auto-hébergées dans public/fonts (préchargées
+   dans index.html, aucun appel réseau) — licence SIL OFL 1.1, notice de
+   copyright et licence embarquées dans la table « name » de chaque fichier :
+   - Inter Variable 4.001 (rsms) : un seul fichier woff2 couvre toutes les
+     graisses 100 → 900 (le launcher utilise 400 → 800). Copie à l'identique
+     de celle livrée avec Blender 5.2.
+   - Bebas Neue 2.000 (Dharma Type) : même fichier que le menu in-game
+     (bundled with the launcher).
+   URL absolues /fonts/… : servies telles quelles par Vite (dev) et par
+   Tauri (build), sans hash, pour que le preload d'index.html les retrouve. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ArcadePix — police pixel/arcade du menu principal in-game. Proposee en
+   OPTION dans les Parametres (Police d'affichage → "Retro"). ATTENTION :
+   ArcadePix est ASCII-only (aucun glyphe accentue FR : e/e/a/c...). On ne
+   l'utilise donc JAMAIS seule : la stack --font-sans-arcade la liste en
+   premier puis retombe sur Inter pour les accents, evitant les tofu/carres.
+   Font importee via le bundler (url relative resolue par Vite au build). */
+@font-face {
+  font-family: "ArcadePix";
+  src: url("../assets/fonts/arcadepix.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Stack retro : ArcadePix en tete, puis la stack sans par defaut en fallback
+   (les caracteres absents d'ArcadePix — accents FR — tombent sur Inter). */
+:root {
+  --font-sans-arcade:
+    "ArcadePix", "Inter", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+}
+
+/* Toggle de la police d'affichage : quand data-font="arcade" est pose sur
+   <html> (cf settings-store::ui.font), on bascule --font-sans sur la stack
+   retro. data-font absent / "default" = police actuelle inchangee. */
+:root[data-font="arcade"] {
+  --font-sans: var(--font-sans-arcade);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  /* Inter Variable a un axe de taille optique (opsz 14 → 32) : on reste sur
+     l'instance « texte » par défaut, celle que servait Google Fonts, pour
+     garder exactement le même dessin qu'avant l'auto-hébergement. */
+  font-optical-sizing: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Le launcher est une fenêtre frameless de taille fixe : on n'autorise
+     jamais le body à scroller. Toute mise en page qui dépasse doit être gérée
+     par un conteneur interne avec son propre overflow-y.
+     Pas de media query de largeur : la page voit toujours ~1280×800 px CSS.
+     Sur un petit écran (ou une mise à l'échelle Windows forte), le Rust
+     réduit la fenêtre ET zoome la webview du même facteur (0,5 → 1), donc
+     la mise en page reste identique, juste plus petite. */
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* --- Focus clavier ---
+   Anneau or uniforme sur tout ce qui se focalise au clavier (Tab), jamais
+   au clic souris (:focus-visible). Dans @layer base : un composant peut
+   l'ajuster avec les utilitaires focus-visible:outline-* de Tailwind. Les
+   champs dont le conteneur porte déjà son propre état de focus (recherche,
+   chat, date) gardent leur `outline: none`. Ne pas remettre d'outline-none
+   sans état de focus de remplacement. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline-offset: 1px;
+  }
+}
+
+/* Lien d'évitement (AuthenticatedLayout) : invisible tant qu'il n'a pas le
+   focus clavier, il permet de sauter la navigation vers le contenu. */
+.cf-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 248px;
+  z-index: 200;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.cf-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Utilitaire lecteur d'écran : texte lu mais invisible. */
+.cf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Animations réduites (Paramètres Windows > Accessibilité > Effets
+   d'animation désactivés) ---
+   Coupe toutes les boucles décoratives (halos, pulses, bob, anneaux
+   « en ligne ») et raccourcit les transitions. Les spinners de chargement
+   restent : ils portent une information (« ça travaille »). framer-motion
+   suit le même réglage via <MotionConfig reducedMotion="user"> (App.tsx). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin,
+  .cf-update-spinner {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* --- Jeu en cours ---
+   AuthenticatedLayout pose data-game="running" sur <html> pendant une
+   partie : le launcher est réduit, inutile de repeindre en boucle ses halos
+   et pulses et de prendre du GPU à Minecraft.
+
+   On ne fige QUE les boucles décoratives infinies, listées une par une :
+     - .cf-pulse-glow         halo du bouton JOUER ;
+     - .cf-rail-mark--pulse   logo du rail (mise à jour disponible) ;
+     - .cf-rail-user-status   pastille « en ligne » de la carte joueur ;
+     - .cf-splash-chevron     chevron « défiler » (Règlement, Lore) ;
+     - .cf-map-roadmap-dot    étape active de la feuille de route.
+   Toutes ont une image 0 visible : figées, elles restent affichées.
+
+   JAMAIS de sélecteur global (`*`) ici : une animation d'entrée figée reste
+   bloquée sur sa première image. Le fondu des pages (.cf-route-view,
+   fill-mode both depuis opacity 0), celui du hero de l'accueil ou de
+   l'indicateur de chargement laissaient la zone invisible : toute page
+   ouverte en jeu, ou la fenêtre rechargée en pleine partie, restait vide.
+   Les spinners et barres indéterminées (animate-spin, animate-pulse,
+   .cf-update-spinner, barre de reprise) tournent aussi : figés, ils
+   feraient croire à un launcher planté.
+
+   Nouvelle boucle décorative infinie : l'ajouter à cette liste. */
+:root[data-game="running"] :is(
+    .cf-pulse-glow,
+    .cf-rail-mark--pulse,
+    .cf-rail-user-status,
+    .cf-splash-chevron,
+    .wl-tab-pulse,
+    .cf-map-roadmap-step--active .cf-map-roadmap-dot
+  ) {
+  animation-play-state: paused;
+}
+
+/* Scrollbar entierement masquee globalement  : le scroll
+   reste pleinement fonctionnel (molette, touch, drag), c'est juste le
+   visuel de la barre qui disparait. Sans ca, la track Windows par
+   defaut ressort agressivement sur les ecrans avec contenu long
+   (Home, Mods, Settings).
+   - WebKit/Chromium (Tauri) : display:none sur l'element scrollbar.
+   - Firefox : scrollbar-width: none.
+   - IE/Edge legacy : -ms-overflow-style: none.
+   Si tu veux re-afficher la scrollbar sur un container specifique
+   (zone code, console), utilise .cf-show-scrollbar (cf bas du
+   fichier). */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Echappatoire : ajoute cette classe a un container pour re-afficher
+   une scrollbar discrete (utile pour des logs/code). */
+.cf-show-scrollbar {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+}
+.cf-show-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+.cf-show-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+.cf-show-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* Drag region pour la barre de titre custom Tauri (frameless) */
+.drag-region {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+/* ============================================================
+   Resume splash — affiché pendant resumeSession au boot. Doit
+   matcher visuellement le préload HTML défini dans index.html
+   (même titre, même barre, même bg) pour que la transition
+   préload → React soit invisible.
+   ============================================================ */
+
+.cf-resume-title {
+  font-family: var(--font-display);
+  font-size: min(88px, 11vw);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, rgba(255, 255, 255, 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 24px rgba(229, 53, 44, 0.4))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.12));
+  animation: cf-resume-fade-in 600ms ease-out;
+}
+
+.cf-resume-tagline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+  margin: 0;
+  animation: cf-resume-fade-in 600ms 200ms ease-out both;
+}
+
+.cf-resume-bar {
+  width: 220px;
+  height: 2px;
+  background: rgba(229, 53, 44, 0.15);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+  animation: cf-resume-fade-in 600ms 350ms ease-out both;
+}
+.cf-resume-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent) 30%,
+    var(--color-gold-bright) 50%,
+    var(--color-accent) 70%,
+    transparent
+  );
+  animation: cf-resume-bar-slide 1.4s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+@keyframes cf-resume-bar-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes cf-resume-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   CURSED FLOORS — Utility classes
+   ============================================================ */
+
+/* Radial background — centre légèrement plus clair que les bords.
+   À appliquer sur n'importe quel container; safe sur background body. */
+.cf-radial-bg {
+  background-image:
+    radial-gradient(
+      ellipse 80% 60% at 50% 35%,
+      rgba(255, 61, 51, 0.12) 0%,
+      rgba(255, 61, 51, 0.04) 35%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      var(--color-surface) 0%,
+      var(--color-background) 100%
+    );
+}
+
+/* Variante plus marquée pour les hero sections */
+.cf-radial-bg-strong {
+  background-image:
+    radial-gradient(
+      ellipse 70% 50% at 50% 28%,
+      rgba(255, 61, 51, 0.24) 0%,
+      rgba(255, 61, 51, 0.08) 40%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 82% 100%,
+      rgba(227, 35, 44, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      var(--color-surface) 0%,
+      var(--color-background) 100%
+    );
+}
+
+/* Glow accent — box-shadow bleu pulsé */
+.cf-glow-accent {
+  box-shadow: var(--shadow-glow-accent);
+}
+.cf-glow-accent-strong {
+  box-shadow: var(--shadow-glow-accent-strong);
+}
+
+/* Pattern SVG inline ultra-subtil — vagues seigaiha (japonais traditionnel) */
+.cf-pattern-bg {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'><g fill='none' stroke='%23a0182b' stroke-width='1' opacity='1'><path d='M0 28 A14 14 0 0 1 28 28'/><path d='M14 28 A14 14 0 0 1 42 28'/><path d='M28 28 A14 14 0 0 1 56 28'/><path d='M-14 28 A14 14 0 0 1 14 28'/><path d='M42 28 A14 14 0 0 1 70 28'/></g></svg>");
+  background-size: 56px 28px;
+  background-repeat: repeat;
+  opacity: 1;
+}
+
+/* Variante: pour qu'on puisse mettre le pattern en overlay sans casser
+   le contenu, on utilise un pseudo-element avec opacity 0.03 */
+.cf-pattern-overlay {
+  position: relative;
+  isolation: isolate;
+}
+.cf-pattern-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'><g fill='none' stroke='%23a0182b' stroke-width='1.2'><path d='M0 28 A14 14 0 0 1 28 28'/><path d='M14 28 A14 14 0 0 1 42 28'/><path d='M28 28 A14 14 0 0 1 56 28'/><path d='M-14 28 A14 14 0 0 1 14 28'/><path d='M42 28 A14 14 0 0 1 70 28'/></g></svg>");
+  background-size: 56px 28px;
+  background-repeat: repeat;
+  opacity: 0.03;
+}
+.cf-pattern-overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Variante grille fine — pour les surfaces techniques (settings, etc) */
+.cf-grid-overlay {
+  position: relative;
+  isolation: isolate;
+}
+.cf-grid-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(229, 53, 44, 1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 53, 44, 1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.03;
+}
+.cf-grid-overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover lift — micro-interaction réutilisable */
+.cf-hover-lift {
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.cf-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   Atmosphere — couche d'ambiance globale de la coquille auth.
+   Superpose : (1) un foyer crimson en haut, (2) une nappe gold
+   discrete en bas-droite, (3) une vignette qui assombrit les bords,
+   (4) un grain fin en overlay pour casser l'aplat plat. Le tout en
+   pseudo-elements pointer-events:none pour ne jamais gener le contenu.
+   ============================================================ */
+.cf-app-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 12% -8%, rgba(255, 61, 51, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 100% 108%, rgba(227, 35, 44, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* Grain fin — SVG feTurbulence en data-uri, opacite tres basse, mix pour
+   qu'il ne blanchisse pas les zones sombres. z-index:-1 => la couche grain
+   se peint AU-DESSUS du background-image du shell mais SOUS tout le contenu
+   (rail, main, modals), sans avoir a forcer un position/z-index sur les
+   enfants (ce qui aurait casse les overlays fixed des modals systeme). */
+.cf-app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.35'/></svg>");
+  background-size: 140px 140px;
+}
+
+/* Vignette autonome (pour ecrans hors coquille : login, resume). */
+.cf-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* ============================================================
+   Home page — utilities specific to the hero section
+   ============================================================ */
+
+/* Hero radial bg + seigaiha pattern overlay (à utiliser avec
+   .cf-pattern-overlay). Variante du radial-bg-strong avec un
+   foyer bleu plus haut et plus marqué pour les hero sections. */
+.cf-hero-bg {
+  background-image:
+    radial-gradient(
+      ellipse 70% 55% at 50% 16%,
+      rgba(255, 61, 51, 0.28) 0%,
+      rgba(255, 61, 51, 0.1) 40%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      var(--color-surface) 0%,
+      var(--color-background) 100%
+    );
+}
+
+/* Pulse glow — pour CTA principal en idle (ex: bouton JOUER).
+   Désactivé via animation: none au hover par le composant. */
+@keyframes cf-pulse-glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-glow-accent);
+  }
+  50% {
+    box-shadow:
+      0 0 44px 2px var(--color-accent-glow-strong),
+      0 0 10px 0 rgba(255, 90, 80, 0.85);
+  }
+}
+.cf-pulse-glow {
+  animation: cf-pulse-glow 2.4s ease-in-out infinite;
+}
+.cf-pulse-glow:hover {
+  animation: none;
+  box-shadow: var(--shadow-glow-accent-strong);
+}
+
+/* User menu popover: position fixed to escape the flex layout's stacking
+   contexts. Anchored next to the 72px rail (72 + 12), level with the
+   avatar at the bottom. */
+.cf-user-popover {
+  position: fixed;
+  left: 84px;
+  bottom: 12px;
+  width: 224px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: 6px;
+  z-index: 100;
+}
+.cf-user-popover-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 10px 8px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 6px;
+}
+.cf-user-popover-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-pressed) 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+.cf-user-popover-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground);
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+.cf-user-popover-item:hover {
+  background: var(--color-surface-overlay);
+}
+.cf-user-popover-item--danger {
+  color: var(--color-foreground-subtle);
+}
+.cf-user-popover-item--danger:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Pulse ring vert pour le dot de statut online. */
+@keyframes cf-online-ring-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0);
+  }
+}
+
+/* ============================================================
+   System modals — Update, GameCrash, Offline
+   ============================================================ */
+
+/* Spinner circulaire pour le state "installing" de l'UpdateModal. */
+@keyframes cf-update-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+.cf-update-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-accent-soft);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: cf-update-spinner-rotate 0.9s linear infinite;
+}
+
+/* Barre de progression du download. */
+.cf-update-progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.cf-update-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  transition: width 0.3s var(--ease-out);
+}
+
+/* Shake animation pour l'icone du GameCrashModal. */
+@keyframes cf-crash-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+  20%, 40%, 60%, 80% { transform: translateX(3px); }
+}
+.cf-crash-icon {
+  animation: cf-crash-shake 0.6s ease-in-out;
+}
+
+/* ============================================================
+   Content pages — Règlement & Lore (3-niveaux : splash / grid / detail)
+   ============================================================ */
+
+/* ---------- GRID (niveau 2) ---------- */
+
+.cf-grid-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 56px 28px;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(229, 53, 44, 0.05) 0%, transparent 60%);
+  background-color: var(--color-background);
+  overflow-y: auto;
+}
+
+.cf-grid-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--color-foreground);
+}
+.cf-grid-title em {
+  font-style: normal;
+  color: var(--color-accent);
+  text-shadow: 0 0 18px var(--color-accent-glow);
+}
+.cf-grid-title.is-lore em {
+  color: var(--color-lore);
+  text-shadow: 0 0 18px var(--color-lore-glow);
+}
+
+.cf-grid-collapse-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground-subtle);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color var(--duration-base), border-color var(--duration-base);
+}
+.cf-grid-collapse-btn:hover {
+  color: var(--color-foreground);
+  border-color: var(--color-border-strong);
+}
+
+.cf-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.cf-cards-grid.is-lore {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cf-cat-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--color-surface-elevated) 0%, var(--color-surface) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  height: 170px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    border-color var(--duration-base),
+    box-shadow var(--duration-base);
+  display: flex;
+  align-items: flex-end;
+  text-align: left;
+}
+.cf-cat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+.cf-cat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--card-color, var(--color-accent));
+  box-shadow:
+    0 0 0 1px var(--card-color, var(--color-accent)),
+    0 0 32px -4px var(--card-glow, var(--color-accent-glow)),
+    0 16px 32px -8px rgba(0, 0, 0, 0.6);
+}
+.cf-cat-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: white;
+  background: var(--card-color, var(--color-accent));
+  box-shadow:
+    0 0 16px var(--card-glow, var(--color-accent-glow)),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  z-index: 3;
+}
+.cf-cat-silhouette {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  color: var(--card-color, white);
+}
+.cf-cat-silhouette svg {
+  width: 86px;
+  height: 86px;
+  opacity: 0.18;
+}
+
+/* ---------- DETAIL (niveau 3) ---------- */
+
+.cf-detail-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 56px 28px;
+  overflow-y: auto;
+  background: var(--color-background);
+  height: 100%;
+}
+
+.cf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-foreground-subtle);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--duration-base);
+}
+.cf-back-btn:hover {
+  color: var(--color-foreground);
+  border-color: var(--color-border-strong);
+  transform: translateX(-2px);
+}
+
+.cf-detail-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+}
+.cf-detail-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--detail-color, var(--color-accent));
+  box-shadow: 0 0 8px var(--detail-color, var(--color-accent));
+}
+
+.cf-detail-title {
+  font-family: var(--font-display);
+  font-size: 52px;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--color-foreground);
+}
+
+.cf-detail-intro {
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-foreground-subtle);
+  margin: 0 0 28px;
+}
+.cf-detail-intro b {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.cf-detail-intro em {
+  color: var(--detail-color, var(--color-accent));
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---------- ACCORDION (rules detail) ---------- */
+
+.cf-accordion {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--duration-base), box-shadow var(--duration-base);
+}
+.cf-accordion.is-open {
+  border-color: var(--detail-color, var(--color-accent));
+  box-shadow:
+    0 0 0 1px var(--detail-color, var(--color-accent)),
+    0 0 24px -8px var(--detail-glow, var(--color-accent-glow));
+}
+.cf-accordion-num {
+  color: var(--color-foreground-muted);
+  transition: color var(--duration-base);
+}
+.cf-accordion.is-open .cf-accordion-num {
+  color: var(--detail-color, var(--color-accent));
+}
+.cf-accordion-chevron {
+  color: var(--color-foreground-subtle);
+}
+.cf-accordion.is-open .cf-accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--detail-color, var(--color-accent));
+}
+.cf-accordion-body {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out);
+}
+.cf-accordion.is-open .cf-accordion-body {
+  grid-template-rows: 1fr;
+}
+.cf-accordion-content {
+  margin-top: -1px;
+}
+.cf-accordion-content p {
+  margin: 14px 0 0;
+}
+.cf-accordion-content p:first-child {
+  margin-top: 16px;
+}
+.cf-accordion-content b,
+.cf-accordion-content strong {
+  color: var(--detail-color, var(--color-accent));
+  font-weight: 600;
+}
+.cf-accordion-content em {
+  color: var(--color-foreground);
+  font-style: normal;
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+  padding-bottom: 1px;
+}
+.cf-accordion-content ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cf-accordion-content ul li {
+  position: relative;
+  padding-left: 18px;
+}
+.cf-accordion-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 1.5px;
+  background: var(--detail-color, var(--color-accent));
+}
+
+/* ---------- LORE-DOC (lore detail long-form) ---------- */
+
+.cf-lore-doc {
+  max-width: 820px;
+}
+.cf-lore-doc h2 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  letter-spacing: 0.02em;
+  margin: 36px 0 14px;
+  color: var(--color-foreground);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.cf-lore-doc h2::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--color-lore);
+  box-shadow: 0 0 10px var(--color-lore-glow);
+}
+.cf-lore-doc h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 20px 0 6px;
+  color: var(--color-foreground);
+  letter-spacing: 0.02em;
+}
+.cf-lore-doc p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--color-foreground-subtle);
+  margin: 0 0 12px;
+}
+.cf-lore-doc p b {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.cf-lore-doc p em {
+  color: var(--color-lore);
+  font-style: normal;
+  font-weight: 600;
+}
+.cf-lore-doc blockquote {
+  border-left: 2px solid var(--color-lore);
+  padding: 4px 0 4px 16px;
+  margin: 18px 0;
+  font-style: italic;
+  color: var(--color-foreground);
+  font-size: 15px;
+  box-shadow: -8px 0 24px -8px var(--color-lore-glow);
+}
+.cf-timeline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--color-lore-soft);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  color: var(--color-lore);
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   Settings page — v2
+   ============================================================ */
+
+/* Subtle background ambient — gradient ninja-ish */
+.cf-settings-bg {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(229, 53, 44, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(139, 92, 246, 0.04), transparent 60%);
+}
+
+/* RAM slider — invisible track (we render our own filled rail), styled thumb */
+.cf-ram-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 1.5rem;
+  cursor: pointer;
+}
+.cf-ram-slider::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 1.5rem;
+}
+.cf-ram-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  border: 2px solid var(--color-accent);
+  box-shadow:
+    0 0 0 4px rgba(229, 53, 44, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  margin-top: 3px;
+  transition: box-shadow 150ms ease, transform 120ms ease;
+}
+.cf-ram-slider::-webkit-slider-thumb:hover {
+  box-shadow:
+    0 0 0 6px rgba(229, 53, 44, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.6);
+  transform: scale(1.08);
+}
+.cf-ram-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.12);
+}
+.cf-ram-slider::-moz-range-track {
+  background: transparent;
+  height: 1.5rem;
+}
+.cf-ram-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  border: 2px solid var(--color-accent);
+  box-shadow:
+    0 0 0 4px rgba(229, 53, 44, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+
+/* ============================================================
+   Secondary header button (Patch notes, error boundary)
+   ============================================================ */
+.cf-head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-foreground);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+.cf-head-btn:hover {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-accent);
+}
+.cf-head-btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.cf-head-btn--primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* ============================================================
+   Toggle reutilisable (Mods, Settings)
+   ============================================================ */
+
+.cf-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+.cf-toggle:hover:not([data-locked]) {
+  border-color: var(--color-accent);
+}
+.cf-toggle[data-on] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.cf-toggle[data-locked] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.cf-toggle-knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: var(--radius-full);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+.cf-toggle[data-on] .cf-toggle-knob {
+  transform: translateX(16px);
+}
+
+/* ============================================================
+   Mods page (Mods / Shaders / Resource Packs)
+   ============================================================ */
+
+.cf-mods-page {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.cf-mods-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px 36px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Header generique reutilise par Mods + Settings */
+.cf-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cf-page-kicker {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+}
+.cf-page-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  color: var(--color-foreground);
+}
+.cf-page-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-foreground-subtle);
+  max-width: 520px;
+}
+.cf-page-header-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cf-mods-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-foreground-subtle);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.cf-mods-search:focus-within {
+  border-color: var(--color-accent);
+}
+.cf-mods-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: var(--text-xs);
+  color: var(--color-foreground);
+}
+.cf-mods-search input::placeholder {
+  color: var(--color-foreground-muted);
+}
+
+/* Layout : tabs sidebar + main content */
+.cf-mods-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Tabs sidebar */
+.cf-mods-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  height: fit-content;
+  position: sticky;
+  top: 0;
+}
+.cf-mods-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-foreground-subtle);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+  text-align: left;
+}
+.cf-mods-tab:hover {
+  background: var(--color-surface-overlay);
+  color: var(--color-foreground);
+}
+.cf-mods-tab[data-active] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.cf-mods-tab-count {
+  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  color: var(--color-foreground-muted);
+  background: var(--color-surface);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+.cf-mods-tab[data-active] .cf-mods-tab-count {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Grid des cards */
+.cf-mods-main {
+  min-width: 0;
+}
+.cf-mods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 10px;
+}
+/* Mods optionnels : colonnes pilotees par la largeur REELLE de la zone (le
+   sm:/xl: Tailwind se basait sur la fenetre, sans compter le rail + les
+   onglets → cartes ecrasees et noms tronques entre 1280 et 1500px). */
+.cf-mods-optional-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+
+/* ModCard */
+.cf-mod-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+.cf-mod-card:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-elevated);
+}
+.cf-mod-card[data-required] {
+  border-color: rgba(229, 53, 44, 0.3);
+}
+.cf-mod-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.cf-mod-body {
+  min-width: 0;
+}
+.cf-mod-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-foreground);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cf-mod-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-foreground-subtle);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cf-mod-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cf-mod-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground-muted);
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border);
+}
+.cf-mod-badge[data-installed] {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+}
+.cf-mod-badge[data-required] {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+.cf-mod-badge[data-incompatible] {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+.cf-mod-card[data-incompatible] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.cf-mod-version {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-foreground-muted);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+/* Etats Mods page */
+.cf-mods-main-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-mods-loading,
+.cf-mods-empty-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 24px;
+  font-size: var(--text-xs);
+  color: var(--color-foreground-subtle);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.cf-mods-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+}
+.cf-mods-stat--warn {
+  color: var(--color-warning) !important;
+}
+.cf-mods-stat-dot--warn {
+  background: var(--color-warning);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+}
+.cf-mods-stat--muted {
+  color: var(--color-foreground-muted);
+}
+.cf-mods-reset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Settings v3 — sidebar verticale 8 catégories
+   ============================================================ */
+
+/* ============================================================
+   Settings page — v3
+   Layout : container max-w 1080px centre, sidebar 200px tabs en
+   border-left accent (Stripe-style), content area max-w 720px
+   focus reading. Padding et proportions tunees pour respirer.
+   ============================================================ */
+.cf-settings-page {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.cf-settings-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px 40px 40px;
+  background-color: transparent;
+}
+.cf-settings-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.cf-settings-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+/* Sidebar verticale — minimaliste, sans bordure ni bg de container,
+   chaque tab = simple ligne avec border-left accent quand actif. */
+.cf-settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+.cf-settings-cat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px 9px 13px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+  color: var(--color-foreground-muted);
+}
+.cf-settings-cat:hover {
+  background: var(--color-surface-overlay);
+  color: var(--color-foreground-subtle);
+}
+.cf-settings-cat[data-active] {
+  background: linear-gradient(90deg, var(--color-accent-soft) 0%, transparent 100%);
+  border-left-color: var(--color-accent);
+  color: var(--color-foreground);
+}
+/* Anneau intérieur : les onglets ne sont séparés que d'1px, l'anneau global
+   (outline-offset 2px) débordait sur les voisins. */
+.cf-settings-cat:focus-visible {
+  outline-offset: -2px;
+}
+.cf-settings-cat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.cf-settings-cat[data-active] .cf-settings-cat-icon {
+  color: var(--color-accent);
+  opacity: 1;
+}
+.cf-settings-cat-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cf-settings-cat-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: inherit;
+}
+.cf-settings-cat-hint {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-foreground-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.65;
+}
+.cf-settings-cat[data-active] .cf-settings-cat-hint {
+  opacity: 0.8;
+}
+
+/* Contenu panel — max-width pour focus de lecture sans s'etaler */
+.cf-settings-content {
+  min-width: 0;
+  max-width: 720px;
+}
+
+/* Empty state Resource Packs (locked) */
+.cf-mods-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 24px;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.cf-mods-locked-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.cf-mods-locked-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-foreground);
+}
+.cf-mods-locked-desc {
+  max-width: 420px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-foreground-subtle);
+}
+.cf-mods-locked-meta {
+  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  color: var(--color-foreground-muted);
+  padding: 4px 10px;
+  background: var(--color-surface-overlay);
+  border-radius: var(--radius-sm);
+}
+
+/* Footer stats */
+.cf-mods-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+.cf-mods-footer-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cf-mods-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-foreground-subtle);
+}
+.cf-mods-stat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.cf-mods-stat-dot--required {
+  background: var(--color-accent);
+  box-shadow: 0 0 6px var(--color-accent-glow);
+}
+.cf-mods-stat-dot--optional {
+  background: var(--color-success);
+}
+.cf-mods-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--color-foreground-subtle);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+.cf-mods-reset-btn:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-foreground);
+}
+
+/* Fondu d'entree des pages (AuthenticatedLayout). Opacite uniquement. */
+.cf-route-view {
+  animation: cf-route-in 160ms var(--ease-out) both;
+}
+/* Cible du lien « Aller au contenu » : focalisable mais sans anneau autour
+   de toute la zone (le focus passe au premier contrôle au Tab suivant). */
+.cf-route-view:focus-visible {
+  outline: none;
+}
+@keyframes cf-route-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-route-view { animation: none; }
+}
+
+/* Chargement d'une page (App.tsx, Suspense des routes à la demande). Le
+   chunk est local, il arrive presque toujours en quelques ms : l'indicateur
+   n'apparaît qu'après 200ms pour ne pas clignoter à chaque navigation. */
+.cf-route-fallback {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-foreground-muted);
+  font-size: 13px;
+  opacity: 0;
+  animation: cf-route-in 200ms var(--ease-out) 200ms forwards;
+}
+
+/* Page en erreur (App.tsx, RouteErrorBoundary) : la cause réelle + quoi
+   faire, au lieu d'un écran vide. */
+.cf-route-error {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+.cf-route-error-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 30px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.cf-route-error-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--color-foreground);
+}
+.cf-route-error-message {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-foreground-subtle);
+  overflow-wrap: anywhere;
+}
+.cf-route-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Barre de progression liquide (PlayButton : telechargement + preparation). */
+.cf-liquid {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #0d0709;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 28px rgba(255, 61, 51, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.cf-liquid-canvas {
+  display: block;
+}
+.cf-liquid-fallback {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-soft) 0%, var(--color-accent-pressed) 60%, var(--color-accent-bright) 100%);
+  transition: width 220ms linear;
+}
+.cf-liquid-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.cf-liquid-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.cf-liquid-pct {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Welcome screen (routes/Login.tsx): see styles/cursed.css. */

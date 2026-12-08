@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cursed-client",
+  "version": "${version}",
+  "name": "Cursed Floors",
+  "description": "Cursed Floors client UI: loading screen, pre-menu and main menu, one-click join to the game server.",
+  "authors": ["Cursed Floors"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["gg.cursedfloors.client.CursedClient"]
+  },
+  "mixins": ["cursed-client.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

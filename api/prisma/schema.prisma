@@ -1,0 +1,110 @@
+// Cursed Floors launcher API — Prisma schema.
+// Only what the launcher needs for login and the home screen.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ──────────────────────────────────────────────────────
+// USERS
+// ──────────────────────────────────────────────────────
+
+model User {
+  id                String    @id @default(uuid())
+  /// Microsoft account identifier. For real logins this is the Minecraft UUID
+  /// (placeholder until the MS subject is stored); for dev logins `dev:<username>`.
+  msAccountId       String    @unique
+  minecraftUuid     String    @unique
+  minecraftUsername String
+  createdAt         DateTime  @default(now())
+  lastLoginAt       DateTime?
+
+  // Discord linking
+  discordUserId     String?   @unique
+  discordUsername   String?
+  discordLinkedAt   DateTime?
+
+  // Profile
+  displayName       String?
+  avatarUrl         String?
+
+  role              Role      @default(PLAYER)
+  banned            Boolean   @default(false)
+  banReason         String?
+  bannedUntil       DateTime?
+
+  lastKnownIp       String?
+
+  sessions          Session[]
+}
+
+enum Role {
+  PLAYER
+  STAFF
+  ADMIN
+}
+
+model Session {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshToken String    @unique
+  userAgent    String?
+  ipAddress    String?
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  /// Rotation family: one login = one family, each refresh extends it. A replayed
+  /// (already revoked) refresh token only revokes its own family, so other devices stay signed in.
+  familyId     String?
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+// ──────────────────────────────────────────────────────
+// CONTENT
+// ──────────────────────────────────────────────────────
+
+model Manifest {
+  id                 String   @id @default(uuid())
+  version            String   @unique
+  minecraftVersion   String
+  files              Json
+  signature          String
+  isCurrent          Boolean  @default(false)
+  minLauncherVersion String
+  // issuedAt + expiresAt are the *exact* values that were signed in the manifest.
+  // Changing them after signing invalidates the signature, so the API returns
+  // them as stored (never derived).
+  issuedAt           DateTime
+  expiresAt          DateTime
+  publishedAt        DateTime @default(now())
+
+  @@index([isCurrent])
+}
+
+model PatchNote {
+  id          String   @id @default(uuid())
+  version     String
+  title       String
+  content     String
+  thumbnail   String?
+  publishedAt DateTime @default(now())
+  pinned      Boolean  @default(false)
+}
+
+model Rules {
+  id          String   @id @default(uuid())
+  version     String   @unique
+  content     String
+  publishedAt DateTime @default(now())
+  isCurrent   Boolean  @default(false)
+
+  @@index([isCurrent])
+}

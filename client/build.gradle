@@ -1,0 +1,72 @@
+// Cursed Floors client mod: boot loading screen, "press any key" pre-menu and
+// main menu (black & red, launcher fonts), one-click join to the game server.
+// Fabric Loader + the two Fabric API modules it needs, bundled, so the
+// launcher ships a single jar.
+
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+// Mojang's own lwjgl builds ("-mojang-" suffix) only exist on
+// libraries.minecraft.net; compile against the public build (same API).
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.lwjgl' && details.requested.version?.contains('-mojang-')) {
+            details.useVersion(details.requested.version.substring(0, details.requested.version.indexOf('-mojang-')))
+            details.because('Mojang build not on Maven Central')
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Mod assets (fonts) are only added to the resource manager by Fabric's
+    // resource loader. Bundled inside our jar (jar-in-jar) so players still
+    // get a single file and no full Fabric API.
+    include(implementation(fabricApi.module("fabric-resource-loader-v1", project.fabric_version)))
+    include(implementation(fabricApi.module("fabric-api-base", project.fabric_version)))
+}
+
+processResources {
+    def props = [
+        version          : project.version,
+        minecraft_version: project.minecraft_version,
+        loader_version   : project.loader_version,
+    ]
+    inputs.properties props
+    filesMatching('fabric.mod.json') {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Dev client: the launcher normally passes these JVM properties.
+loom {
+    runs {
+        client {
+            vmArg "-Dcursed.apiUrl=https://api.reborn-rp.com/cursed/v1"
+        }
+    }
+}
